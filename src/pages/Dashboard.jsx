@@ -8,8 +8,31 @@ import {
 import StatCard from "../components/dashboard/StatCard";
 import { useAuth } from "../hooks/useAuth";
 
+import { useEffect, useState } from "react";
+import { getStats } from "../api/dashboardApi";
 export default function Dashboard() {
   const { user } = useAuth();
+
+const [stats, setStats] = useState({
+  totalFiles: 0,
+  pdfs: 0,
+  images: 0,
+  excels: 0,
+});
+
+useEffect(() => {
+  fetchStats();
+}, []);
+
+const fetchStats = async () => {
+  try {
+    const response = await getStats();
+
+    setStats(response.data);
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   return (
     <div
@@ -67,29 +90,29 @@ export default function Dashboard() {
           xl:grid-cols-4
         "
       >
-        <StatCard
-          title="Documents"
-          value="1,245"
-          icon={FileText}
-        />
+       <StatCard
+  title="Documents"
+  value={stats.totalFiles}
+  icon={FileText}
+/>
 
-        <StatCard
-          title="Pending"
-          value="87"
-          icon={Clock3}
-        />
+<StatCard
+  title="PDF Files"
+  value={stats.pdfs}
+  icon={FileText}
+/>
 
-        <StatCard
-          title="Approved"
-          value="943"
-          icon={CheckCircle}
-        />
+<StatCard
+  title="Images"
+  value={stats.images}
+  icon={CheckCircle}
+/>
 
-        <StatCard
-          title="AI Processed"
-          value="786"
-          icon={Bot}
-        />
+<StatCard
+  title="Excel Files"
+  value={stats.excels}
+  icon={Bot}
+/>
       </div>
 
       {/* Bottom Grid */}
